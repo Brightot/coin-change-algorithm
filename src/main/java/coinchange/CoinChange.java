@@ -47,21 +47,35 @@ public class CoinChange {
         return Arrays.copyOf(selectedCoins, count);
     }
 
+
     public static void main(String[] args) {
 
-        System.out.println("Greedy Coin Change Algorithm");
+        System.out.println("GREEDY COIN CHANGE ALGORITHM");
 
-        int[] denominations = {1, 2, 5, 10, 20, 50};
-        int amount = 87;
+        // Example 1: Greedy finds the optimal solution
+        int[] coins1 = {1, 2, 5, 10, 20, 50};
+        int amount1 = 87;
 
-        int[] result = makeChange(denominations, amount);
+        System.out.println("\nExample 1: Amount = " + amount1);
 
-        if (result == null) {
-            System.out.println("Exact change cannot be made.");
-        } else {
-            System.out.println("Target amount: " + amount);
-            System.out.println("Coins selected: " + Arrays.toString(result));
-            System.out.println("Total coins: " + result.length);
-        }
+        int[] result1 = makeChange(coins1, amount1);
+
+        System.out.println("Coins selected: " + Arrays.toString(result1));
+        System.out.println("Total coins: " + result1.length);
+
+        // Example 2: Greedy does not find the optimal solution
+        int[] coins2 = {1, 3, 4};
+        int amount2 = 6;
+
+        System.out.println("\nExample 2: Amount = " + amount2);
+
+        int[] result2 = makeChange(coins2, amount2);
+
+        System.out.println("Coins selected: " + Arrays.toString(result2));
+        System.out.println("Total coins: " + result2.length);
+
+        System.out.println("Optimal solution: [3, 3]");
+        System.out.println("Optimal number of coins: 2");
     }
+
 }
